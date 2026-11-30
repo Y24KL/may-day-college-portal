@@ -4,6 +4,20 @@ Target architecture (all free tiers initially): **GitHub** (private repo, CI/CD,
 
 Account creation and DNS changes require the school's authorisation and logins; they are listed step by step below. Nothing in this document has been done automatically.
 
+## Current arrangements (pilot)
+
+| Item | Decision |
+| --- | --- |
+| GitHub, Render, Cloudflare R2 | Owned by the developer's personal account during the pilot |
+| Neon (database) | To be confirmed |
+| Domain | None yet — the portal runs on the Render `onrender.com` address; `APP_BASE_URL` is set to it |
+| Email | Deferred (Brevo single-sender planned). Until configured, emails stay queued and are not delivered — see "Running without email" below |
+| Administrators | 4 accounts: Super Administrator, Results Officer, Academic Officer, plus one more (role to be confirmed) |
+
+**Ownership & transfer.** Because the accounts belong to the developer, the school depends on the developer for access. Before handover (or if the arrangement ends): transfer the GitHub repository to a school-owned account/organization (Settings → Transfer); move the Render service to a school-owned workspace (or recreate it from `render.yaml` and re-enter the variables); transfer or re-create the R2 buckets under a school Cloudflare account and copy the objects (`aws s3 sync`); give the school the `BACKUP_ENCRYPTION_KEY`. Billing for any paid upgrade stays with the school's authorisation (see [FREE_TIER.md](FREE_TIER.md)).
+
+**Running without email.** Self-registration, password reset and parent invitations need email. Until an email provider is configured, administrators register students directly (Student Management → Register student), which needs no email verification; teacher and parent self-registration should wait.
+
 ## 1. GitHub
 
 1. Repository: `may-day-college-portal`, **private**, ideally owned by a May Day College organization (transfer it there if it currently lives under an individual account: Settings → Danger zone → Transfer). The developer is added as a collaborator.

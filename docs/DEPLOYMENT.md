@@ -8,13 +8,12 @@ Account creation and DNS changes require the school's authorisation and logins; 
 
 | Item | Decision |
 | --- | --- |
-| GitHub, Render, Cloudflare R2 | Owned by the developer's personal account during the pilot |
-| Neon (database) | To be confirmed |
+| GitHub, Render, Cloudflare R2, Neon | Owned by the developer's personal account during the pilot |
 | Domain | None yet — the portal runs on the Render `onrender.com` address; `APP_BASE_URL` is set to it |
 | Email | Deferred (Brevo single-sender planned). Until configured, emails stay queued and are not delivered — see "Running without email" below |
 | Administrators | 2 accounts: **Super Administrator** (everything, including results and academics) and **Finance Officer** (fees, bank details, payment verification, financial reports; read-only student list; no access to results, academics or permissions) |
 
-**Ownership & transfer.** Because the accounts belong to the developer, the school depends on the developer for access. Before handover (or if the arrangement ends): transfer the GitHub repository to a school-owned account/organization (Settings → Transfer); move the Render service to a school-owned workspace (or recreate it from `render.yaml` and re-enter the variables); transfer or re-create the R2 buckets under a school Cloudflare account and copy the objects (`aws s3 sync`); give the school the `BACKUP_ENCRYPTION_KEY`. Billing for any paid upgrade stays with the school's authorisation (see [FREE_TIER.md](FREE_TIER.md)).
+**Ownership & transfer.** Because the accounts belong to the developer, the school depends on the developer for access. Before handover (or if the arrangement ends): transfer the GitHub repository to a school-owned account/organization (Settings → Transfer); move the Render service to a school-owned workspace (or recreate it from `render.yaml` and re-enter the variables); transfer or re-create the R2 buckets under a school Cloudflare account and copy the objects (`aws s3 sync`); transfer the Neon project to a school-owned Neon account (Neon → Project settings → Transfer) or restore the latest backup into a school-owned project; give the school the `BACKUP_ENCRYPTION_KEY`. Billing for any paid upgrade stays with the school's authorisation (see [FREE_TIER.md](FREE_TIER.md)).
 
 **Running without email.** Self-registration, password reset and parent invitations need email. Until an email provider is configured, administrators register students directly (Student Management → Register student), which needs no email verification; teacher and parent self-registration should wait.
 
